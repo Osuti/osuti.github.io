@@ -1,0 +1,3 @@
+(function () {
+ dash.draw('kpi-people-note', (el) => { const s = dash.data('summary'); const r = s.status === 'ok' && s.data ? s.data[0] : null; el.textContent = r && r.speakers > r.people ? 'Kokku ' + r.speakers + ' sõnavõtjat, neist ' + (r.speakers - r.people) + ' parteitud (nt president, ametnikud, kodanikuühenduste juhid) või teadmata erakondliku kuuluvusega.' : ''; }); dash.draw('people-count', (el) => { const p = dash.data('top_people'); if (p.status !== 'ok' || !p.data) { el.textContent = ''; return; } const n = p.data.filter((r) => !MM.state.party || r.party === MM.state.party).length; el.textContent = n > 40 ? 'Näidatud 40 aktiivseimat sõnavõtjat ' + n + '-st. Kõik on vahekaardil Poliitikud.' : n + ' sõnavõtjat.'; }); 
+})();

@@ -1,0 +1,113 @@
+{
+ "updated": "2026-12-11T07:27:00+02:00",
+ "datasets": [
+  {
+   "id": "ai",
+   "title": "Tehisintellekti sõnavõtud",
+   "description": "Erakondade ja poliitikute avalikud sõnavõtud tehisintellekti kohta koos hoiaku sildiga.",
+   "updated": "2026-12-09T08:20:00+02:00"
+  },
+  {
+   "id": "cand2023",
+   "title": "Riigikogu valimised 2023: kandidaadid ja isikuhääled",
+   "description": "XV Riigikogu valimiste (5.03.2023) kõik 968 kandidaati: nimekiri, ringkond, registreerimisnumber, isikuhääled ja kas kandidaat valiti. Allikas: Vabariigi Valimiskomisjoni avaandmed (opendata.valimised.ee), JSON-kujul github.com/infoaed/rk2023-data (CC BY 4.0); valitute nimekiri XV Riigikogu koosseisu järgi.",
+   "updated": "2026-12-07T21:30:00+02:00"
+  },
+  {
+   "id": "checks",
+   "title": "Seisukohamuutused",
+   "description": "Poliitikute avalikult dokumenteeritud seisukohamuutused: kaks dateeritud väidet koos allikatega ja poliitiku selgitus, kui see on avaldatud.",
+   "updated": "2026-12-02T22:00:00+02:00"
+  },
+  {
+   "id": "coalition",
+   "title": "Koalitsioonileppe 2025–2027 lubadused",
+   "description": "Reformierakonna ja Eesti 200 valitsusliidu programmi 434 tegevust koos tähtaja, valdkonna ja täitmise staatusega.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "culture",
+   "title": "Kultuuriteemalised sõnavõtud",
+   "description": "Erakondade ja poliitikute kultuuripoliitilised sõnavõtud lühikokkuvõtte, hoiaku sildi ja algallikaga.",
+   "updated": "2026-12-05T07:55:00+02:00"
+  },
+  {
+   "id": "items",
+   "title": "Poliitilised uudised ja tekstid",
+   "description": "Üks rida iga kogutud uudise, erakonna teksti või Riigikogu päevakorrapunkti kohta, koos teemade ja keelega (et/ru); tõlked on eraldi.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "mentions",
+   "title": "Sõnavõtud ja mainimised",
+   "description": "Üks rida iga isiku (või erakonna) ja teema kohta igas tekstis: kas ta võtab ise sõna või teda mainitakse.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "opeds",
+   "title": "Arvamuslood ja mõjuisikud",
+   "description": "Arvamuslood autoritelt, kes ei ole ametis olevad poliitikud, koos teemade ja kattuvusega erakondade kogutud seisukohtadega.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "politicians",
+   "title": "Poliitikud ja erakonnad",
+   "description": "Poliitikute erakondlik kuuluvus: Riigikogu fraktsioon või erakonna kanal, kus nad avaldavad või kandideerivad.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "polls",
+   "title": "Erakondade toetus küsitlustes",
+   "description": "Avalikud erakondade toetusküsitlused (Norstat, Kantar Emor jt): toetus eelistusega vastajate seas protsentides, üks rida küsitluse ja erakonna kohta.",
+   "updated": "2026-12-09T08:30:00+02:00"
+  },
+  {
+   "id": "positions",
+   "title": "Erakondade lubadused 2027",
+   "description": "Erakondade 2027. aasta valimiste eel välja öeldud lubadused ja seisukohad, üks rida iga teema kohta.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "results2023",
+   "title": "Sõnavõtud ja isikuhääled 2023",
+   "description": "Tagasivalitud saadikute sõnavõtud Riigikogus aasta enne 2023. aasta valimisi ja nende isikuhääled 2023. aasta valimistel.",
+   "updated": "2026-12-02T23:30:00+02:00"
+  },
+  {
+   "id": "roles",
+   "title": "Ametikohad erakondades",
+   "description": "Erakondade esimehed, aseesimehed, peasekretärid, juhatuse liikmed ja kontoritöötajad (kommunikatsioon jms) ning Riigikogu juhatus, koos allikaga.",
+   "updated": "2026-12-07T07:30:00+02:00"
+  },
+  {
+   "id": "signals",
+   "title": "Koalitsioonisignaalid",
+   "description": "Erakondade avaldused koostöö kohta: avatud, keeruline või välistab, koos ulatuse, kuupäeva ja allikaga.",
+   "updated": "2026-12-02T23:30:00+02:00"
+  },
+  {
+   "id": "sources",
+   "title": "Allikate seis",
+   "description": "Iga allika viimase kogumise tulemus.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "stances",
+   "title": "Erakondade seisukohad teemade ja telgede kaupa",
+   "description": "Iga erakonna kogutud seisukoht teemal lühikese sildina ning selle paigutus majandus- ja väärtusteljel (-2…+2). Majandus: miinus = rohkem riiki ja ümberjagamist, pluss = turg, madalamad maksud ja väiksemad kulud. Väärtused: miinus = avatud, liberaalne, roheline; pluss = rahvuslik, traditsiooniline. Skoori annab Claude seisukoha sisu põhjal; pids viitab erakondade lubaduste ridadele.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  },
+  {
+   "id": "topics",
+   "title": "Teemade loend",
+   "description": "17 teemat, mille alla tekstid liigitatakse.",
+   "updated": "2026-12-02T00:30:00+02:00"
+  },
+  {
+   "id": "translations",
+   "title": "Venekeelsed tõlked",
+   "description": "Venekeelsed tõlked tekstidest, mis ilmusid enne eesti keeles; üks rida tõlke ja isiku kohta.",
+   "updated": "2026-12-11T07:27:00+02:00"
+  }
+ ]
+}

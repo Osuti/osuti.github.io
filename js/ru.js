@@ -129,7 +129,7 @@ dash.draw('ru-top', (el) => {
 dash.draw('ru-top-share', (el) => {
   const p = dash.data('ru_parties'); if (p.status === 'loading') return;
   el.classList.remove('dash-skeleton');
-  const r = p.status === 'ok' && p.data ? [...p.data].filter((x) => x.all_statements >= 5 && x.ru_statements > 0).sort((a, b) => b.ru_share_pct - a.ru_share_pct)[0] : null;
+  const r = p.status === 'ok' && p.data ? [...p.data].filter((x) => x.ru_statements >= 5).sort((a, b) => b.ru_share_pct - a.ru_share_pct)[0] : null;
   el.textContent = r ? r.party : '—';
   if (r) el.setAttribute('data-where', 'party=' + MM.ruEnc(r.party)); else el.removeAttribute('data-where');
 });
@@ -138,29 +138,30 @@ dash.draw('ru-chart', (el) => {
   const p = dash.data('ru_parties');
   if (p.status !== 'ok' || !p.data) { if (p.status !== 'loading') MM.placeholder(el, p.status, 'Joonise'); return; }
   el.replaceChildren();
-  const rows = p.data.filter((r) => r.all_statements > 0).sort((a, b) => b.ru_share_pct - a.ru_share_pct || b.ru_statements - a.ru_statements);
+  const rows = p.data.filter((r) => r.all_statements > 0).sort((a, b) => b.ru_statements - a.ru_statements || b.visibility - a.visibility || a.party.localeCompare(b.party));
   if (!rows.length) { MM.placeholder(el, 'ok', ''); return; }
   const W = el.clientWidth || 600, rowH = 26, top = 4, bottom = 22;
   const H = top + rows.length * rowH + bottom;
-  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Erakondade venekeelsete sõnavõttude osakaal kõigist sõnavõttudest').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Erakondade venekeelsete sõnavõttude arv').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+  const lab = (r) => r.ru_statements + ' (' + MM.num(r.ru_share_pct) + ' % kõigist)';
   const probe = svg.append('text');
   const lw = d3.max(rows, (r) => { probe.text(MM.short(r.party)); return probe.node().getComputedTextLength(); }) || 60;
-  const vw = d3.max(rows, (r) => { probe.text(MM.num(r.ru_share_pct) + ' % (' + r.ru_statements + '/' + r.all_statements + ')'); return probe.node().getComputedTextLength(); }) || 80;
+  const vw = d3.max(rows, (r) => { probe.text(lab(r)); return probe.node().getComputedTextLength(); }) || 80;
   probe.remove();
   const left = lw + 12, right = vw + 14;
-  const max = Math.max(10, d3.max(rows, (r) => r.ru_share_pct));
+  const max = Math.max(5, d3.max(rows, (r) => r.ru_statements));
   const x = d3.scaleLinear().domain([0, max]).nice().range([left, Math.max(left + 40, W - right)]);
-  svg.append('g').attr('transform', `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - left - right) / 70))).tickFormat((d) => d + ' %'))
+  svg.append('g').attr('transform', `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.min(max, Math.floor((W - left - right) / 70)))).tickFormat(d3.format('d')))
     .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-axis)'));
   const tip = MM.tip(el);
   rows.forEach((r, i) => {
     const y = top + i * rowH;
     svg.append('text').attr('x', left - 8).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').text(MM.short(r.party));
-    svg.append('rect').attr('x', left).attr('y', y + 5).attr('height', rowH - 10).attr('width', Math.max(r.ru_share_pct > 0 ? 2 : 0, x(r.ru_share_pct) - left)).attr('rx', 2)
+    svg.append('rect').attr('x', left).attr('y', y + 5).attr('height', rowH - 10).attr('width', Math.max(r.ru_statements > 0 ? 2 : 0, x(r.ru_statements) - left)).attr('rx', 2)
       .style('fill', MM.pcol(r.party))
       .on('mousemove', (ev) => tip.show(ev, [r.party, 'Vene keeles: ' + r.ru_statements + ' sõnavõttu ' + r.all_statements + '-st (' + MM.num(r.ru_share_pct) + ' %)', 'Oma kanali tekste: ' + r.own_ru_texts, 'Nähtavus koos tõlgetega: ' + r.visibility]))
       .on('mouseleave', () => tip.hide());
-    svg.append('text').attr('x', x(r.ru_share_pct) + 6).attr('y', y + rowH / 2 + 4).text(MM.num(r.ru_share_pct) + ' % (' + r.ru_statements + '/' + r.all_statements + ')');
+    svg.append('text').attr('x', x(r.ru_statements) + 6).attr('y', y + rowH / 2 + 4).text(lab(r));
   });
 });
 
